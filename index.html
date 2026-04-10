@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Interactive Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="jquery-4.0.0.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="nav-logo">JQ Lab</div>
+        <ul class="nav-links">
+            <li><a href="#selectors">Selectors</a></li>
+            <li><a href="#attributes">Attributes</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#styles">Styles</a></li>
+            <li><a href="#traversing">Traversing</a></li>
+            <li><a href="#effects">Effects</a></li>
+        </ul>
+    </nav>
+    <main>
+        <!-- HOME SECTION -->
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Programming workspace" class="hero-image">
+        <h1>Welcome to the Interactive Web Design Lab</h1>
+        <p>This project demonstrates various front-end interactivity techniques using jQuery. All assignments have been combined into this single, continuous page.</p>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 1. SELECTORS -->
+        <h1 id="selectors">1. Explore Destinations (Selectors)</h1>
+        <p>Use the buttons below to see how jQuery selects different elements.</p>
+        <div class="button-group">
+            <button id="btn-basic-selectors">Highlight Featured (Basic)</button>
+            <button id="btn-hierarchy">Highlight Nested Categories (Hierarchy)</button>
+            <button id="btn-filter">Highlight Every Other Route (Filters)</button>
+            <button id="btn-attribute">Highlight Summer Deals (Attributes)</button>
+        </div>
+        <div id="parentList" style="margin-top: 30px;">
+            <div id="myId" class="card" style="margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80" alt="Beautiful Beach">
+                <h3>Tropical Paradise (Featured)</h3>
+                <p>Relax on the warm sands and enjoy the clear blue waters.</p>
+                <span class="myClass" style="display: block; margin-top: 10px; padding: 5px; background: #e2e8f0; border-radius: 4px;">5 days, 4 nights inclusive.</span>
+            </div>
+            <h2>Available Packages</h2>
+            <ul class="filter-list" style="list-style-type: none; padding: 0;">
+                <li class="card" style="margin-bottom: 15px;">
+                    <h4>Mountain Hiking</h4>
+                    <p>Experience the thrill of the rocky mountains.</p>
+                    <ul style="padding-left: 20px;">
+                        <li>Beginner Route</li>
+                        <li>Advanced Route</li>
+                    </ul>
+                </li>
+                <li class="card" style="margin-bottom: 15px;">
+                    <h4>City Tour</h4>
+                    <p>Explore historical landmarks and modern cafes.</p>
+                </li>
+                <li class="card" style="margin-bottom: 15px;">
+                    <h4>Desert Safari</h4>
+                    <p>Ride camels across the golden dunes.</p>
+                </li>
+            </ul>
+            <h2>Search Trips</h2>
+            <p class="prev-element">Looking for something specific?</p>
+            <input type="text" class="next-element sibling-element" data-season="summer" placeholder="Search summer destinations...">
+            <input type="text" data-season="winter" placeholder="Search winter destinations...">
+        </div>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 2. ATTRIBUTES -->
+        <h1 id="attributes">2. User Settings (Attributes & Properties)</h1>
+        <div class="profile-section">
+            <img id="myImage" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=300&q=80" alt="Male Profile Picture">
+            <div>
+                <h2>John Doe</h2>
+                <p>Web Developer & Tech Enthusiast</p>
+                <div class="button-group">
+                    <button id="btn-change-image">Switch Avatar</button>
+                    <button id="btn-remove-alt">Remove Alt Attribute</button>
+                </div>
+            </div>
+        </div>
+        <h2 style="margin-top: 40px;">Account Registration</h2>
+        <div class="card">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" id="myCheckbox" style="width: 20px; height: 20px;">
+                <span>I accept the Terms of Service and Privacy Policy.</span>
+            </label>
+            <div class="button-group" style="margin-top: 15px;">
+                <button id="btn-check-prop">Verify Acceptance</button>
+                <button id="btn-toggle-check">Auto Accept</button>
+                <button id="btn-disable-check">Freeze Terms</button>
+            </div>
+        </div>
+        <h2 style="margin-top: 40px;">Update Status</h2>
+        <div class="card">
+            <p>Tell your friends what you're working on.</p>
+            <input type="text" id="myInput" value="Learning jQuery dynamics!">
+            <div class="button-group">
+                <button id="btn-get-val">View Status</button>
+                <button id="btn-set-val">Set Default Status</button>
+            </div>
+            <p style="margin-top: 10px; font-weight: 500; color: #3b82f6;">Current Output: <span id="val-display"></span></p>
+        </div>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 3. EVENTS -->
+        <h1 id="events">3. Product Interaction (Events)</h1>
+        <h2>Gallery Cards (Mouse Events)</h2>
+        <div class="card" id="mouseBox" style="text-align: center; cursor: pointer; max-width: 300px;">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80" alt="Headphones">
+            <h3>Wireless Headphones</h3>
+            <p>Hover, click, or hold down to test events.</p>
+            <p style="font-weight: 600; color: #d97706;">Action Triggered: <span id="mouse-status">Idle...</span></p>
+        </div>
+        <div class="button-group" style="margin-top: 15px;">
+            <button id="btn-click">Emulate Click Buy</button>
+            <button id="btn-dblclick">Double Click To Like</button>
+        </div>
+        <h2 style="margin-top: 40px;">Search Bar (Keyboard Events)</h2>
+        <div class="card">
+            <input type="text" id="keyboardInput" placeholder="Start typing to search products...">
+            <p>Characters Typed: <strong id="keypress-count">0</strong></p>
+            <p>Key Register (Down): <span id="keydown-val" style="color: #ef4444;">None</span></p>
+            <p>Key Register (Up): <span id="keyup-val" style="color: #3b82f6;">None</span></p>
+        </div>
+        <h2 style="margin-top: 40px;">Checkout Form (Form Events)</h2>
+        <div class="card">
+            <form id="exampleForm">
+                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Shipping Address:</label>
+                <input type="text" id="focusInput" placeholder="Example: 123 Main St">
+                <label style="font-weight: bold; margin-bottom: 5px; display: block;">Shipping Method:</label>
+                <select id="changeSelect">
+                    <option value="Standard">Standard Delivery (3-5 days)</option>
+                    <option value="Express">Express Delivery (Next day)</option>
+                </select>
+                <button type="submit" style="width: 100%; margin-top: 10px;">Complete Order</button>
+            </form>
+            <p style="margin-top: 15px; font-weight: 500; color: #10b981;" id="form-status">Awaiting completion...</p>
+        </div>
+        <h2 style="margin-top: 40px;">Discount Module (General Events)</h2>
+        <div class="card">
+            <p>We attach an event listener to the button below using `.on()`</p>
+            <div class="button-group">
+                <button id="btn-on">Apply 20% Discount</button>
+                <button id="btn-off" style="background-color: #ef4444;">Revoke Discount Access (.off())</button>
+            </div>
+        </div>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 4. STYLE MANIPULATION -->
+        <h1 id="styles">4. Story Mode (Style Manipulation)</h1>
+        <div class="section" id="theme-container" style="border: none; padding: 0;">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1000&q=80" alt="Workspace" style="height: 250px; width: 100%; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+            <h2>Direct CSS Manipulation (.css())</h2>
+            <p id="css-target" style="font-size: 16px; line-height: 1.8;">
+                In the world of web design, the ability to change styles on the fly is essential. 
+                Whether you want to draw attention to an error or increase readability for a user, 
+                direct styling hooks into the DOM make it effortless.
+            </p>
+            <div class="button-group">
+                <button id="btn-css-color">Mark as Critical (Red Text)</button>
+                <button id="btn-css-font">Increase Readability (Font Size)</button>
+            </div>
+            <h2 style="margin-top: 40px;">Class Manipulation (addClass, toggleClass...)</h2>
+            <p id="class-target" class="card" style="margin-bottom: 20px;">
+                Sometimes, it's better to toggle an entire class instead of changing individual CSS rules. 
+                This allows you to keep your styles managed exclusively inside your CSS file. Try emphasizing this paragraph!
+            </p>
+            <div class="button-group">
+                <button id="btn-add-class">Emphasize Block</button>
+                <button id="btn-remove-class">Remove Emphasis</button>
+                <button id="btn-toggle-class">Toggle Emphasis</button>
+                <button id="btn-has-class">Check Emphasis State</button>
+            </div>
+            <h2 style="margin-top: 40px;">Reading Environment</h2>
+            <p>Switch between Day and Night modes for comfortable reading across the whole page.</p>
+            <button id="btn-theme-toggle" style="background-color: #0f172a;">Toggle Dark/Light Mode</button>
+        </div>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 5. TRAVERSING -->
+        <h1 id="traversing">5. Forum Structure (Traversing)</h1>
+        <p>DOM traversing is like navigating a conversation thread. Use the buttons below to trace up, down, or sideways in the forum hierarchy.</p>
+        <h2>Parent Traversal (Going Up)</h2>
+        <div class="traverse-container" id="grandparent">
+            <strong>Thread Container (Grandparent)</strong>
+            <div class="parent" style="margin-top: 10px;">
+                <strong>Original Post (Parent)</strong>
+                <div style="background: white; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; margin-top: 10px;">
+                    <span id="child">Nested Reply (Child Focus)</span>
+                </div>
+            </div>
+        </div>
+        <div class="button-group">
+            <button id="btn-parent">Highlight Immediate Parent</button>
+            <button id="btn-parents">Highlight All Ancestors</button>
+            <button id="btn-parents-until">Highlight Reaching Up To Thread</button>
+        </div>
+        <h2 style="margin-top: 40px;">Children Traversal (Going Down)</h2>
+        <div class="traverse-container" id="children-container">
+            <strong>Discussion Board (Container)</strong>
+            <div class="card" style="margin-top: 10px; padding: 10px;">Normal Comment</div>
+            <div class="card special-child" style="margin-top: 10px; padding: 10px;">Pinned Comment</div>
+            <div class="card" style="margin-top: 10px; padding: 10px;">Normal Comment</div>
+        </div>
+        <div class="button-group">
+            <button id="btn-children">Select All Direct Children</button>
+            <button id="btn-find">Find the Pinned Comment</button>
+        </div>
+        <h2 style="margin-top: 40px;">Sibling Traversal (Going Sideways)</h2>
+        <div class="traverse-container">
+            <strong>Article Sections</strong>
+            <h4 style="margin: 10px 0;">Introduction</h4>
+            <h4 style="margin: 10px 0;">Background Story</h4>
+            <h3 id="middle-sibling" style="margin: 15px 0; color: #2563eb;">The Climax (Current Node)</h3>
+            <h4 style="margin: 10px 0;">The Resolution</h4>
+            <h4 style="margin: 10px 0;">Conclusion</h4>
+        </div>
+        <div class="button-group">
+            <button id="btn-siblings">Select All Other Sections</button>
+            <button id="btn-next">Next Section</button>
+            <button id="btn-nextAll">All Remaining Sections</button>
+            <button id="btn-prev">Previous Section</button>
+            <button id="btn-prevAll">All Prior Sections</button>
+        </div>
+        <h2 style="margin-top: 40px;">Filtering Methods</h2>
+        <ul id="filter-list" class="card" style="list-style-type: none; padding: 15px;">
+            <li style="padding: 5px; border-bottom: 1px solid #e2e8f0;">Notification 1: Welcome!</li>
+            <li style="padding: 5px; border-bottom: 1px solid #e2e8f0;">Notification 2: Profile complete.</li>
+            <li style="padding: 5px; border-bottom: 1px solid #e2e8f0;">Notification 3: Security alert.</li>
+            <li class="filter-target" style="padding: 5px; border-bottom: 1px solid #e2e8f0;">Notification 4: Unread Message 📬</li>
+            <li style="padding: 5px;">Notification 5: Weekly summary.</li>
+        </ul>
+        <div class="button-group">
+            <button id="btn-first">Show First Item</button>
+            <button id="btn-last">Show Last Item</button>
+            <button id="btn-eq">Show 3rd Item (Index 2)</button>
+            <button id="btn-filter-method">Filter by Unread</button>
+            <button id="btn-not">Exclude Unread Items</button>
+        </div>
+
+        <hr style="margin: 60px 0; border: 1px solid #e2e8f0;">
+
+        <!-- 6. EFFECTS -->
+        <h1 id="effects">6. Dynamic Gallery (Effects)</h1>
+        <h2>Basic Toggling</h2>
+        <div class="card" style="width: fit-content;">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=300&q=80" alt="Nature" id="basic-box" style="display: block; border-radius: 8px;">
+            <div class="button-group" style="margin-top: 15px;">
+                <button id="btn-show">Show Photo</button>
+                <button id="btn-hide">Hide Photo</button>
+                <button id="btn-toggle">Toggle Photo</button>
+            </div>
+        </div>
+        <h2 style="margin-top: 40px;">Fading Memories</h2>
+        <div class="card" style="width: fit-content;">
+            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=300&q=80" alt="Landscape" id="fade-box" style="display: block; border-radius: 8px;">
+            <div class="button-group" style="margin-top: 15px;">
+                <button id="btn-fadeIn">Fade In</button>
+                <button id="btn-fadeOut">Fade Out</button>
+                <button id="btn-fadeToggle">Fade Toggle</button>
+                <button id="btn-fadeTo">Dim (50% Opacity)</button>
+            </div>
+        </div>
+        <h2 style="margin-top: 40px;">Slide Reveals</h2>
+        <div class="card" style="width: fit-content;">
+            <div id="slide-box" style="overflow: hidden; border-radius: 8px;">
+                <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=300&q=80" alt="Mountain" style="display: block; width: 100%; margin-bottom: 0;">
+                <div style="background: #10b981; color: white; padding: 10px; text-align: center;">Hidden Details Reveal!</div>
+            </div>
+            <div class="button-group" style="margin-top: 15px;">
+                <button id="btn-slideDown">Slide Down (Open)</button>
+                <button id="btn-slideUp">Slide Up (Close)</button>
+                <button id="btn-slideToggle">Slide Toggle</button>
+            </div>
+        </div>
+        <h2 style="margin-top: 40px;">Custom Animations & Control</h2>
+        <div class="effect-container card">
+            <div id="animate-box" style="position: absolute; width: 150px; left: 0; top: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=300&q=80" alt="Adventure" style="width: 100%; display: block; margin-bottom: 0;">
+            </div>
+        </div>
+        <div class="button-group">
+            <button id="btn-animate">Ping Pong Animate</button>
+        </div>
+        <h3 style="margin-top: 20px;">Orchestration Controls</h3>
+        <div class="button-group">
+            <button id="btn-anim-start" style="background-color: #8b5cf6;">Start Epic Sequence</button>
+            <button id="btn-stop" style="background-color: #ef4444;">Stop (Pause)</button>
+            <button id="btn-finish" style="background-color: #10b981;">Finish (Jump to End)</button>
+            <button id="btn-clearQueue" style="background-color: #f59e0b;">Clear Queue</button>
+        </div>
+        
+        <div style="margin-top: 60px; text-align: center; color: #94a3b8; font-size: 0.9em;">
+            <p>End of Interactive Lab</p>
+        </div>
+    </main>
+</body>
+</html>
